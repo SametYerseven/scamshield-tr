@@ -10,3 +10,6 @@ ciktilar/
 __pycache__/
 .ipynb_checkpoints/
 .venv/
+
+# Eğitilmiş modeller
+modeller/

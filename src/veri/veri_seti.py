@@ -2,11 +2,17 @@
 
     python src/veri/veri_seti.py ekle     # ham mesajları maskele ve ekle
     python src/veri/veri_seti.py kontrol  # sayıları ve olası sorunları göster
+    python src/veri/veri_seti.py bol      # data/egitim.csv ve data/test.csv oluştur
 
 Ham mesajlar: data/ham/<kaynak>/<tur>.txt (kaynak: gercek, internet, sentetik)
 Mesajlar, yalnızca --- yazan satırlarla ayrılır. # ile başlayan satırlar atlanır.
+
+data/TurkishSMSCollection.csv varsa o da eklenir (kaynak: tsc). Normal mesajlar
+normal, spam mesajlar reklam olur; dolandırıcılığa benzeyen spam'ler TSC_KURALLAR
+ile ilgili türe alınır, ne olduğu belirsiz olanlar hiç eklenmez.
 """
 import csv
+import random
 import re
 import sys
 from collections import Counter
@@ -18,7 +24,8 @@ CIKTI = KOK / "data" / "mesajlar.csv"
 
 DOLANDIRICILIK = ("kargo", "banka", "resmi_kurum", "odul", "yatirim_is", "diger")
 TURLER = DOLANDIRICILIK + ("normal", "reklam")
-KAYNAKLAR = ("gercek", "internet", "sentetik")
+KAYNAKLAR = ("gercek", "internet", "tsc", "sentetik")
+TSC = KOK / "data" / "TurkishSMSCollection.csv"
 SUTUNLAR = ["id", "metin", "dolandiricilik", "tur", "kaynak", "alan_adi"]
 
 UZANTI = ("com|net|org|tr|ly|xyz|info|co|me|io|biz|online|site|top|club|shop|app|"
@@ -58,7 +65,7 @@ def maskele(metin):
     alanlar = []
 
     def link(m):
-        adres = m.group().rstrip(".,;:!?)")
+        adres = re.split(r"['’]", m.group())[0].rstrip(".,;:!?)")   # "site.com'da" -> "site.com"
         alan = re.sub(r"^https?://", "", adres, flags=re.I)
         alan = re.split(r"[/?#]", alan)[0].split("@")[-1].lower()
         alanlar.append(alan.replace(".", "[.]"))   # yanlışlıkla tıklanamasın
@@ -79,6 +86,38 @@ def anahtar(metin):
     return re.sub(r"[\W\d_]+", "", m)
 
 
+# Turkish SMS Collection'daki spam'lerin çoğu gerçek firma reklamı. Bunlar reklam
+# değil, dolandırıcılık ya da belirsiz (None = eklenmez). Sırayla denenir.
+TSC_KURALLAR = [
+    (r"bahis|casino|bet\w*\.com|free ?bet|free ?spin", "diger"),
+    (r"bayan [uü]yelerle", "diger"),
+    (r"viagra|yemek tak[iı]m[iı]? kazand|cep telefonu kazand|evinizi .*kazand", "odul"),
+    (r"(aidat|dosya ?masraf)\w*.*(iade|geri [oö]den)", "banka"),
+    (r"icra ?f[iı]rsat|icradan yar[iı]|icral[iı]k ev|dava veya icra takibi var m[iı]", None),
+]
+
+
+def tsc_mesajlar():
+    """(tur, metin) çiftleri; dosya yoksa boş."""
+    if not TSC.exists():
+        return
+    with TSC.open(encoding="utf-8-sig", newline="") as f:
+        for satir in csv.DictReader(f, delimiter=";"):
+            metin, grup = (satir.get("Message") or "").strip(), (satir.get("Group") or "").strip()
+            if not metin or grup not in ("1", "2"):
+                continue
+            if grup == "2":
+                yield "normal", metin
+                continue
+            tur = "reklam"
+            for kalip, hedef in TSC_KURALLAR:
+                if re.search(kalip, metin, re.I):
+                    tur = hedef
+                    break
+            if tur:
+                yield tur, metin
+
+
 def oku():
     if not CIKTI.exists():
         return []
@@ -97,30 +136,80 @@ def ekle():
     gorulen = {anahtar(k["metin"]): k["tur"] for k in kayitlar}
     sira = max((int(k["id"]) for k in kayitlar), default=0)
     eklenen = tekrar = 0
-    for kaynak in KAYNAKLAR:
-        for yol in sorted((HAM / kaynak).glob("*.txt")):
-            tur = yol.stem
-            if tur not in TURLER:
-                print(f"UYARI: {yol.name} atlandı, tür bilinmiyor")
+
+    def kaynaklar():
+        for kaynak in KAYNAKLAR:
+            if kaynak == "tsc":
+                for tur, ham in tsc_mesajlar():
+                    yield kaynak, tur, ham
                 continue
-            for ham in ham_mesajlar(yol):
-                metin, alan = maskele(ham)
-                a = anahtar(metin)
-                if a in gorulen:
-                    tekrar += 1
-                    if gorulen[a] != tur:
-                        print(f"UYARI: aynı mesaj hem {gorulen[a]} hem {tur} olarak verilmiş: {metin[:50]}")
+            for yol in sorted((HAM / kaynak).glob("*.txt")):
+                if yol.stem not in TURLER:
+                    print(f"UYARI: {yol.name} atlandı, tür bilinmiyor")
                     continue
-                gorulen[a] = tur
-                sira += 1
-                eklenen += 1
-                kayitlar.append({"id": sira, "metin": metin, "dolandiricilik": int(tur in DOLANDIRICILIK),
-                                 "tur": tur, "kaynak": kaynak, "alan_adi": alan})
-    with CIKTI.open("w", encoding="utf-8-sig", newline="") as f:
+                for ham in ham_mesajlar(yol):
+                    yield kaynak, yol.stem, ham
+
+    for kaynak, tur, ham in kaynaklar():
+        metin, alan = maskele(ham)
+        a = anahtar(metin)
+        if a in gorulen:
+            tekrar += 1
+            if gorulen[a] != tur:
+                print(f"UYARI: aynı mesaj hem {gorulen[a]} hem {tur} olarak verilmiş: {metin[:50]}")
+            continue
+        gorulen[a] = tur
+        sira += 1
+        eklenen += 1
+        kayitlar.append({"id": sira, "metin": metin, "dolandiricilik": int(tur in DOLANDIRICILIK),
+                         "tur": tur, "kaynak": kaynak, "alan_adi": alan})
+    yaz(CIKTI, kayitlar)
+    print(f"Eklenen: {eklenen}, zaten var: {tekrar}, toplam: {len(kayitlar)}")
+
+
+def yaz(yol, kayitlar):
+    with yol.open("w", encoding="utf-8-sig", newline="") as f:
         y = csv.DictWriter(f, SUTUNLAR, delimiter=";")
         y.writeheader()
         y.writerows(kayitlar)
-    print(f"Eklenen: {eklenen}, zaten var: {tekrar}, toplam: {len(kayitlar)}")
+
+
+TEST_ORANI = 0.2
+# TSC mesajlarının çoğu Türkçe karakter kullanılmadan yazılmış, sentetik mesajlarımızın çoğu
+# ise Türkçe karakterli. Model "Türkçe karakter varsa dolandırıcılık" gibi bir kestirme
+# öğrenmesin diye eğitimdeki sentetik mesajların bu oranı karaktersiz yazıma çevrilir.
+KARAKTERSIZ_ORANI = 0.5
+SADE = str.maketrans("çğıöşüÇĞİÖŞÜ", "cgiosuCGIOSU")
+
+
+def bol():
+    """Sentetik mesajlar yalnızca eğitime girer. Test: tüm gerçek dolandırıcılık mesajları
+    (gercek, internet, tsc) ve TSC'nin normal/reklam mesajlarından her türün %20'si."""
+    kayitlar = oku()
+    rastgele = random.Random(42)
+    egitim, test = [], []
+    tsc_olumsuz = {}
+    for k in kayitlar:
+        if k["kaynak"] == "sentetik":
+            if rastgele.random() < KARAKTERSIZ_ORANI:
+                k = {**k, "metin": k["metin"].translate(SADE)}
+            egitim.append(k)
+        elif k["kaynak"] == "tsc" and k["dolandiricilik"] == "0":
+            tsc_olumsuz.setdefault(k["tur"], []).append(k)
+        else:
+            test.append(k)
+    for tur, grup in tsc_olumsuz.items():
+        rastgele.shuffle(grup)
+        n = round(len(grup) * TEST_ORANI)
+        test += grup[:n]
+        egitim += grup[n:]
+    egitim.sort(key=lambda k: int(k["id"]))
+    test.sort(key=lambda k: int(k["id"]))
+    yaz(KOK / "data" / "egitim.csv", egitim)
+    yaz(KOK / "data" / "test.csv", test)
+    for ad, d in (("Eğitim", egitim), ("Test", test)):
+        dol = sum(k["dolandiricilik"] == "1" for k in d)
+        print(f"{ad}: {len(d)} mesaj ({dol} dolandırıcılık, {len(d) - dol} değil)")
 
 
 def kontrol():
@@ -137,7 +226,8 @@ def kontrol():
             sorunlar.append((k["id"], "tür veya kaynak hatalı"))
         elif k["dolandiricilik"] != str(int(k["tur"] in DOLANDIRICILIK)):
             sorunlar.append((k["id"], "dolandiricilik sütunu türle uyuşmuyor"))
-        if re.search(r"\d(?:[ -]?\d){6,}", k["metin"]):
+        # Kişisel veri riski yalnızca toplanan gerçek mesajlarda var (TSC'de firma numaraları çok)
+        if k["kaynak"] in ("gercek", "internet") and re.search(r"\d(?:[ -]?\d){6,}", k["metin"]):
             sorunlar.append((k["id"], "maskelenmemiş uzun numara olabilir"))
     for no, neden in sorunlar:
         print(f"KONTROL ET: id {no}: {neden}")
@@ -148,7 +238,7 @@ def kontrol():
 if __name__ == "__main__":
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    komutlar = {"ekle": ekle, "kontrol": kontrol}
+    komutlar = {"ekle": ekle, "kontrol": kontrol, "bol": bol}
     if len(sys.argv) != 2 or sys.argv[1] not in komutlar:
         sys.exit(__doc__)
     komutlar[sys.argv[1]]()
