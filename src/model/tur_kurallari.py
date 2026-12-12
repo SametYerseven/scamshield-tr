@@ -29,13 +29,14 @@ KURALLAR = {
               r"mobil bankacilik", r"internet sube", r"puan", r"limit", r"askiya", r"donduru", r"hesabiniz"],
 }
 
+# Kullanıcıya gösterilecek cümlenin parçası: "Bu mesaj <...> benziyor."
 ACIKLAMA = {
-    "kargo": "sahte kargo",
-    "banka": "sahte banka",
-    "resmi_kurum": "sahte resmi kurum (icra, e-Devlet, HGS vb.)",
-    "odul": "sahte ödül / çekiliş",
-    "yatirim_is": "sahte yatırım / iş teklifi",
-    "diger": "dolandırıcılık",
+    "kargo": "sahte kargo dolandırıcılığına",
+    "banka": "sahte banka dolandırıcılığına",
+    "resmi_kurum": "sahte resmi kurum (icra, e-Devlet, HGS vb.) dolandırıcılığına",
+    "odul": "sahte ödül / çekiliş dolandırıcılığına",
+    "yatirim_is": "sahte yatırım / iş teklifi dolandırıcılığına",
+    "diger": "bir dolandırıcılık mesajına",
 }
 
 

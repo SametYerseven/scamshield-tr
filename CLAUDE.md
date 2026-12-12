@@ -38,18 +38,20 @@ Sıfırdan kurmak için önce `data/mesajlar.csv` silinir (`ekle` mevcut dosyaya
 - Ham dosya biçimi: mesajlar `---` satırıyla ayrılır, `#` satırları yorum.
 - Maskeler: LINKX, TELEFONX, IBANX, KARTX, TCKNX, KODX, EPOSTAX, DOSYANOX, PLAKAX, NUMARAX, ISIMX, ADRESX. Alan adları `alan_adi` sütununda `[.]` ile.
 - Ayrım: sentetik yalnızca eğitimde (yarısı Türkçe karaktersiz yazıma çevrilir); test = tüm gerçek dolandırıcılıklar + TSC normal/reklamın %20'si.
-- Durum (12.12.2026): 5.417 mesaj; eğitim 4.451 (603 dolandırıcılık), test 966 (56 dolandırıcılık). `gercek` henüz boş.
+- Durum (12.12.2026): 5.511 mesaj; eğitim 4.547 (697 dolandırıcılık), test 964 (53 dolandırıcılık). `gercek` henüz boş.
+- Yasa dışı bahis reklamları dolandırıcılık (`diger`) sayılır (kullanıcı kararı).
 
-## Son sonuçlar (03 notebook, eşik 0,548)
+## Son sonuçlar (03 notebook, sabit eşik 0,3)
 
-- Test: precision %89, recall %43 (24/56), F1 %58, AUC 0,93. Eski TSC modeli reklamların %99'una alarm veriyordu (F1 %15).
-- Recall internet mesajlarında %69, TSC'de %20 (çoğu eski yasa dışı bahis reklamı).
-- Kısa, linksiz gerçek mesajlar kaçıyor. Eşik 0,3'te recall %59 / 7 yanlış alarm; 0,2'de %68 / 13.
-- Tür kuralları gerçek mesajlarda %70 doğru; resmi_kurum mesajlarının bir kısmı "diger" çıkıyor.
+- Eşik 0,3, ilk test sonuçları görüldükten sonra seçildi; raporda belirtilmeli.
+- Test: precision %65, recall %79 (42/53), F1 %71, AUC 0,93. Eski TSC modeli reklamların %100'üne alarm veriyor (F1 %14).
+- Recall internet %88, TSC %70. Yanlış alarm: normal %1 (4), reklam %4 (19, çoğu "hesabınızı kontrol edin" gibi oltalamaya benzeyen reklamlar).
+- Kaçanlar: eski bahis/viagra spam'leri, kısa linksiz mesajlar ("e-tebligat süresi sona ermiştir").
+- Tür kuralları gerçek mesajlarda %70 doğru; resmi_kurum mesajlarının 7'si "diger" çıkıyor.
 
 ## Açık işler
 
-1. `TSC_KURALLAR` hatası: `bet\w*\.com` kalıbı "Beta"/"Gumbet" reklamlarını `diger` yapıyor (3 mesaj). Düzeltilecek.
-2. Yasa dışı bahis reklamları dolandırıcılık sayılacak mı? Kullanıcı karar verecek.
-3. Kısa, linksiz sentetik dolandırıcılık mesajları; eşiğin düşürülmesi; BERTurk (Colab, GPU).
-4. Banka ve yatırım/iş türleri için gerçek mesaj toplanması.
+1. Tür kuralları: resmi_kurum için "dosyanız", "evrak", "birimimize" gibi kelimeler.
+2. BERTurk (Colab, GPU) notebook'u.
+3. Banka ve yatırım/iş türleri için gerçek mesaj toplanması; gelince test tekrar ölçülmeli.
+4. main'e Pull Request.

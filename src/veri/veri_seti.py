@@ -89,7 +89,8 @@ def anahtar(metin):
 # Turkish SMS Collection'daki spam'lerin çoğu gerçek firma reklamı. Bunlar reklam
 # değil, dolandırıcılık ya da belirsiz (None = eklenmez). Sırayla denenir.
 TSC_KURALLAR = [
-    (r"bahis|casino|bet\w*\.com|free ?bet|free ?spin", "diger"),
+    # Site adları sayı içerir (betkid3.com) ya da bilinen markalardır; "betashoes.com" gibi adlar uymamalı
+    (r"bahis|bahs[iı]|casino|bet\w*\d+\.com|betist|jojobet|restbet|free ?bet|free ?spin|tl free", "diger"),
     (r"bayan [uü]yelerle", "diger"),
     (r"viagra|yemek tak[iı]m[iı]? kazand|cep telefonu kazand|evinizi .*kazand", "odul"),
     (r"(aidat|dosya ?masraf)\w*.*(iade|geri [oö]den)", "banka"),
