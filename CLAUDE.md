@@ -26,6 +26,9 @@ Takvim: 11. hafta BERTurk, link modeli, API · 12 açıklama, arayüz bağlantı
 | `notebooks/01_baseline_model.ipynb` | İlk model (Samet), yalnızca TSC spam/normal, Colab için |
 | `notebooks/02_veri_analizi.ipynb` | EDA ve bulgular |
 | `notebooks/03_dolandiricilik_modeli.ipynb` | TF-IDF + Lojistik Regresyon dolandırıcılık modeli, test, eski/yeni karşılaştırma |
+| `src/link/link_analizi.py` | `linkleri_bul(metin)`, `link_analiz(link)`: USOM, resmi adres, marka taklidi, bahis, riskli uzantı, XGBoost → risk + Türkçe sebepler. Linklere girilmez |
+| `src/link/listeleri_indir.py` | `usom` (siberguvenlik.gov.tr/api, ~490 bin alan adı), `tranco` → `data/link/` |
+| `notebooks/05_link_modeli.ipynb` | XGBoost link modeli (kayıtlı alan adı özellikleri), zamana göre test |
 | `notebooks/04_berturk_modeli.ipynb` | BERTurk ince ayar (Colab T4), TF-IDF ile aynı testte karşılaştırma |
 
 Komutlar (proje kökünden): `python src/veri/veri_seti.py ekle && python src/veri/veri_seti.py kontrol && python src/veri/veri_seti.py bol`
@@ -57,9 +60,18 @@ Sıfırdan kurmak için önce `data/mesajlar.csv` silinir (`ekle` mevcut dosyaya
 - Kısa resmi mesajlarda ("e-tebligat süresi") daha iyi; yanlış alarmı daha az (normal %0, reklam %2).
 - İki modelin ortalaması TF-IDF'ten kötü (eşik 0,3'te recall %72). Şimdilik ana model TF-IDF.
 
+## Link analizi (05 notebook)
+
+- PhishTank kullanılamıyor (2020'den beri yeni kayıt kapalı, indirme 403). Yerine USOM API'si; eski url-list.txt kaldırılmış.
+- Zararlı: USOM oltalama (PH) alan adları; güvenli: Tranco (.tr + 150 bin rastgele). Test: 1.10.2026 sonrası USOM kayıtları.
+- Model yalnızca kayıtlı alan adına bakar (alt alan adı özellikleri reklam linklerinde yanlış alarm yapıyordu).
+- XGBoost test: recall %49, güvenli alarm %2, AUC 0,89. Tüm sistem (USOM hariç, yeni adresler): %62 uyarı (%36 yüksek), güvenli %8 uyarı (%2,7 yüksek).
+- Gerçek SMS reklam linklerinde "yüksek" %0 (4/1512), "şüpheli" %28 (çoğu bit.ly gibi kısaltıcılar).
+- Bahis kuralı, test mesajlarındaki bahis linklerine bakıldıktan sonra eklendi (raporda belirtilmeli).
+
 ## Açık işler
 
 1. Tür kuralları: resmi_kurum için "dosyanız", "evrak", "birimimize" gibi kelimeler.
-2. Link analizi (USOM, PhishTank) ve FastAPI.
+2. FastAPI: metin modeli + link analizi + açıklama tek uç noktada.
 3. Banka ve yatırım/iş türleri için gerçek mesaj toplanması; gelince test tekrar ölçülmeli.
 4. main'e Pull Request.
