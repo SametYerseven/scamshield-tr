@@ -26,6 +26,7 @@ Takvim: 11. hafta BERTurk, link modeli, API · 12 açıklama, arayüz bağlantı
 | `notebooks/01_baseline_model.ipynb` | İlk model (Samet), yalnızca TSC spam/normal, Colab için |
 | `notebooks/02_veri_analizi.ipynb` | EDA ve bulgular |
 | `notebooks/03_dolandiricilik_modeli.ipynb` | TF-IDF + Lojistik Regresyon dolandırıcılık modeli, test, eski/yeni karşılaştırma |
+| `notebooks/04_berturk_modeli.ipynb` | BERTurk ince ayar (Colab T4), TF-IDF ile aynı testte karşılaştırma |
 
 Komutlar (proje kökünden): `python src/veri/veri_seti.py ekle && python src/veri/veri_seti.py kontrol && python src/veri/veri_seti.py bol`
 Sıfırdan kurmak için önce `data/mesajlar.csv` silinir (`ekle` mevcut dosyaya ekler).
@@ -49,9 +50,16 @@ Sıfırdan kurmak için önce `data/mesajlar.csv` silinir (`ekle` mevcut dosyaya
 - Kaçanlar: eski bahis/viagra spam'leri, kısa linksiz mesajlar ("e-tebligat süresi sona ermiştir").
 - Tür kuralları gerçek mesajlarda %70 doğru; resmi_kurum mesajlarının 7'si "diger" çıkıyor.
 
+## BERTurk sonucu (04 notebook, 3 epoch, eşik 0,3)
+
+- Test: recall %47 (25/53), precision %71, F1 %57, AUC 0,95; TF-IDF aynı testte recall %79, F1 %71, AUC 0,98.
+- BERTurk olasılıkları uçlarda (0 ya da 1); eşiği düşürmek yakalamayı artırmıyor. Eski bahis/viagra spam'lerini (TSC, %19) kaçırıyor.
+- Kısa resmi mesajlarda ("e-tebligat süresi") daha iyi; yanlış alarmı daha az (normal %0, reklam %2).
+- İki modelin ortalaması TF-IDF'ten kötü (eşik 0,3'te recall %72). Şimdilik ana model TF-IDF.
+
 ## Açık işler
 
 1. Tür kuralları: resmi_kurum için "dosyanız", "evrak", "birimimize" gibi kelimeler.
-2. BERTurk (Colab, GPU) notebook'u.
+2. Link analizi (USOM, PhishTank) ve FastAPI.
 3. Banka ve yatırım/iş türleri için gerçek mesaj toplanması; gelince test tekrar ölçülmeli.
 4. main'e Pull Request.
