@@ -60,6 +60,44 @@ Ara rapor için kalanlar:
 5. **Dosya seç** butonu çıkınca CSV dosyasını seç. Çalışma 2-5 dakika sürer.
 6. En sonda `baseline_sonuclari.zip` iner. İçinde rapordaki grafikler ve tablolar var.
 
+## Sistemi Çalıştırma (API, web arayüzü, Telegram botu)
+
+Proje kökünden:
+
+```bash
+pip install -r requirements.txt
+
+# 1) Veri setini oluştur (veri dosyaları repoda yok, bkz. docs/veri_rehberi.md)
+python src/veri/veri_seti.py ekle
+python src/veri/veri_seti.py bol
+
+# 2) Metin modelini eğit -> modeller/dolandiricilik_lr.joblib
+python src/model/metin_modeli.py egit
+
+# 3) API + web arayüzü -> http://127.0.0.1:8000  (API belgesi: /docs)
+uvicorn src.api.main:app --reload
+
+# 4) Telegram botu (token'ı @BotFather'dan al, koda yazma)
+#    PowerShell: $env:TELEGRAM_TOKEN="..."
+python src/bot/telegram_bot.py
+
+# Testler
+python -m pytest tests
+```
+
+Model dosyası yoksa sistem yine çalışır ama yalnızca linkleri kontrol eder ve bunu kullanıcıya söyler.
+Link modeli (`modeller/link_xgb.joblib`) `notebooks/05_link_modeli.ipynb` ile, USOM listesi `python src/link/listeleri_indir.py usom` ile oluşturulur.
+
+Örnek istek:
+
+```bash
+curl -X POST http://127.0.0.1:8000/api/analiz -H "Content-Type: application/json" \
+     -d '{"metin": "Kargonuz teslim edilemedi. Adresinizi güncelleyin: ptt-teslimat-adres.xyz"}'
+```
+
+Cevapta `karar` (`tehlikeli` / `şüpheli` / `güvenli`), `tur`, `linkler` ve `aciklama` (`baslik`, `ozet`, `sebepler`, `oneriler`) bulunur.
+Mesajlar hiçbir yerde saklanmaz ve loglanmaz.
+
 ## Projedeki İşler
 
 Takım lideri: Samet Yerseven. Görev dağılımı ekip içinde belirlenecek.

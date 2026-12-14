@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScamShield TR - Mesaj Kontrol</title>
+<style>
+  :root {
+    --zemin: #f4f5f7; --kart: #fff; --yazi: #1c2230; --soluk: #646c7c; --cizgi: #dfe3ea;
+    --mavi: #1d5fd1; --mavi-k: #174ea9;
+    --k: #c0261b; --k-z: #fdeceb; --t: #b26400; --t-z: #fff3df; --y: #1f7a43; --y-z: #e7f5ec;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--zemin); color: var(--yazi); font: 18px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 32px 16px 48px; }
+  button { font: inherit; cursor: pointer; }
+
+  .ust { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+  .ust h1 { font-size: 22px; margin: 0; }
+  .ust span { color: var(--soluk); font-size: 15px; }
+
+  .kutu { position: relative; }
+  textarea { width: 100%; min-height: 170px; padding: 16px 16px 52px; font: inherit; color: inherit; background: var(--kart);
+             border: 2px solid var(--cizgi); border-radius: 14px; resize: vertical; }
+  textarea:focus { outline: none; border-color: var(--mavi); }
+  .yapistir { position: absolute; left: 12px; bottom: 14px; background: #eef3fc; color: var(--mavi-k);
+              border: 0; border-radius: 9px; padding: 7px 12px; font-size: 15px; font-weight: 600; }
+  .sayac { position: absolute; right: 14px; bottom: 20px; font-size: 13px; color: var(--soluk); }
+
+  .kontrol { width: 100%; margin-top: 12px; padding: 16px; font-size: 20px; font-weight: 700; color: #fff;
+             background: var(--mavi); border: 0; border-radius: 14px; }
+  .kontrol:hover { background: var(--mavi-k); }
+  .kontrol:disabled { opacity: .65; cursor: wait; }
+
+  .ornek { margin-top: 10px; font-size: 15px; color: var(--soluk); }
+  .ornek summary { cursor: pointer; display: inline; }
+  .ornek div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .ornek button { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 99px; padding: 6px 14px; font-size: 15px; color: var(--yazi); }
+  .hata { color: var(--k); margin-top: 10px; }
+
+  /* Sonuç */
+  #sonuc:empty { display: none; }
+  .sonuc { margin-top: 22px; background: var(--kart); border-radius: 16px; overflow: hidden; border: 1px solid var(--cizgi); }
+  .bant { padding: 18px 20px; }
+  .tehlikeli .bant { background: var(--k-z); } .şüpheli .bant { background: var(--t-z); } .güvenli .bant { background: var(--y-z); }
+  .bant h2 { margin: 0; font-size: 23px; line-height: 1.3; }
+  .tehlikeli h2 { color: var(--k); } .şüpheli h2 { color: var(--t); } .güvenli h2 { color: var(--y); }
+  .tur { display: inline-block; margin-top: 6px; font-size: 15px; font-weight: 600; color: var(--soluk); }
+
+  .olcek { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 14px; }
+  .olcek div { height: 10px; border-radius: 99px; background: rgba(0,0,0,.08); }
+  .olcek-yazi { display: grid; grid-template-columns: repeat(3, 1fr); font-size: 13px; color: var(--soluk); margin-top: 4px; }
+  .olcek-yazi span:nth-child(2) { text-align: center; } .olcek-yazi span:last-child { text-align: right; }
+  .güvenli .olcek div:nth-child(1) { background: var(--y); }
+  .şüpheli .olcek div:nth-child(-n+2) { background: var(--t); }
+  .tehlikeli .olcek div { background: var(--k); }
+
+  .govde { padding: 6px 20px 20px; }
+  .govde h3 { font-size: 16px; text-transform: uppercase; letter-spacing: .04em; color: var(--soluk); margin: 18px 0 8px; }
+  .govde ul { margin: 0; padding-left: 20px; }
+  .govde li { margin-bottom: 6px; }
+  .mesaj { white-space: pre-wrap; word-break: break-word; background: var(--zemin); border-radius: 10px; padding: 12px 14px; font-size: 16px; }
+  mark { border-radius: 4px; padding: 0 2px; }
+  mark.link { background: #ffd2cd; color: #8f1a12; font-weight: 600; }
+  mark.link.dusuk { background: #d4eedd; color: #145a31; }
+  mark.kelime { background: #ffe8b8; }
+  .isaret-not { font-size: 13px; color: var(--soluk); margin-top: 6px; }
+
+  .paylas { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  .paylas button { flex: 1; min-width: 200px; padding: 12px; border-radius: 12px; font-weight: 600; font-size: 16px; }
+  .wp { background: #1f9d55; color: #fff; border: 0; }
+  .yeni { background: var(--kart); border: 1px solid var(--cizgi); color: var(--yazi); }
+
+  /* Geçmiş */
+  .gecmis { margin-top: 26px; }
+  .gecmis summary { cursor: pointer; font-weight: 600; color: var(--soluk); font-size: 16px; }
+  .gecmis ul { list-style: none; padding: 0; margin: 10px 0 0; }
+  .gecmis li button { width: 100%; display: flex; gap: 10px; align-items: center; text-align: left; background: var(--kart);
+                      border: 1px solid var(--cizgi); border-radius: 10px; padding: 10px 12px; margin-bottom: 6px; font-size: 15px; color: var(--yazi); }
+  .nokta { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .gecmis .metin { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .gecmis time { color: var(--soluk); font-size: 13px; flex: none; }
+  .temizle-g { background: none; border: 0; color: var(--soluk); text-decoration: underline; font-size: 14px; padding: 4px 0; }
+
+  footer { margin-top: 30px; font-size: 13px; color: var(--soluk); text-align: center; }
+</style>
+</head>
+<body>
+<main>
+  <div class="ust">
+    <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1d5fd1" d="M12 2 4 5v6c0 5 3.4 9.5 8 11 4.6-1.5 8-6 8-11V5z"/><path fill="#fff" d="m10.6 14.6-2.8-2.8 1.4-1.4 1.4 1.4 4-4 1.4 1.4z"/></svg>
+    <div><h1>ScamShield TR</h1><span>Şüpheli mesajı yapıştırın, dolandırıcılık mı kontrol edelim.</span></div>
+  </div>
+
+  <div class="kutu">
+    <textarea id="metin" maxlength="2000" aria-label="Kontrol edilecek mesaj" placeholder="Şüphelendiğiniz SMS ya da WhatsApp mesajını buraya yapıştırın"></textarea>
+    <button class="yapistir" id="yapistir" type="button">📋 Panodan yapıştır</button>
+    <span class="sayac" id="sayac"></span>
+  </div>
+  <button class="kontrol" id="kontrol" type="button">Kontrol et</button>
+  <div class="hata" id="hata" role="alert"></div>
+
+  <details class="ornek">
+    <summary>Örnek bir mesajla deneyin</summary>
+    <div>
+      <button type="button" data-ornek="Kargonuz adres yetersizliği nedeniyle teslim edilemedi. Adresinizi güncellemek için: ptt-teslimat-adres.xyz">Sahte kargo</button>
+      <button type="button" data-ornek="Hakkınızda icra takibi başlatılmıştır. Dosyanızı görüntülemek için tıklayınız: e-devlet-icra.online">Sahte icra</button>
+      <button type="button" data-ornek="Anne telefonum bozuldu bu yeni numaram, acil 2000 TL lazım akşama veririm">Yeni numara</button>
+      <button type="button" data-ornek="Akşam yemeğe geliyor musun? Annem de gelecek.">Normal mesaj</button>
+    </div>
+  </details>
+
+  <section id="sonuc" aria-live="polite"></section>
+
+  <details class="gecmis" id="gecmis" hidden>
+    <summary>Son kontroller</summary>
+    <ul id="gecmis-liste"></ul>
+    <button class="temizle-g" id="gecmis-sil" type="button">Geçmişi temizle</button>
+  </details>
+
+  <footer>
+    Mesajınız sunucuda saklanmaz; geçmiş yalnızca bu tarayıcıda durur. Linklere girilmez.<br>
+    Sistem yanılabilir: emin değilseniz kurumu kendi resmi numarasından arayın.
+  </footer>
+</main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const SIMGE = { tehlikeli: "🔴", "şüpheli": "🟠", "güvenli": "🟢" };
+const RENK = { tehlikeli: "var(--k)", "şüpheli": "var(--t)", "güvenli": "var(--y)" };
+const GECMIS_ANAHTAR = "scamshield-gecmis";
+let sonSonuc = null;
+
+function el(etiket, ozellik = {}, ...cocuklar) {
+  const e = document.createElement(etiket);
+  Object.entries(ozellik).forEach(([k, v]) => (k === "class" ? (e.className = v) : (e[k] = v)));
+  cocuklar.flat().forEach((c) => c != null && e.append(c));
+  return e;
+}
+
+/* ---------- mesajdaki link ve kelimeleri işaretleme ---------- */
+function isaretle(metin, sonuc) {
+  const parcalar = [];
+  const ekle = (aranan, sinif) => {
+    if (!aranan) return;
+    const kucukMetin = metin.toLocaleLowerCase("tr");
+    const kucukAranan = aranan.toLocaleLowerCase("tr");
+    let i = kucukMetin.indexOf(kucukAranan);
+    while (i !== -1) {
+      parcalar.push({ bas: i, son: i + aranan.length, sinif });
+      i = kucukMetin.indexOf(kucukAranan, i + aranan.length);
+    }
+  };
+  (sonuc.linkler || []).forEach((l) => ekle(l.link, l.risk === "düşük" ? "link dusuk" : "link"));
+  (sonuc.ipuclari || []).forEach((k) => ekle(k, "kelime"));
+  // Çakışmaları at: önce başlayan (ve linkler) kazanır
+  parcalar.sort((a, b) => a.bas - b.bas || (b.sinif.startsWith("link") - a.sinif.startsWith("link")));
+  const secilen = [];
+  parcalar.forEach((p) => { if (!secilen.length || p.bas >= secilen[secilen.length - 1].son) secilen.push(p); });
+
+  const kutu = el("div", { class: "mesaj" });
+  let konum = 0;
+  secilen.forEach((p) => {
+    kutu.append(metin.slice(konum, p.bas), el("mark", { class: p.sinif, textContent: metin.slice(p.bas, p.son) }));
+    konum = p.son;
+  });
+  kutu.append(metin.slice(konum));
+  return { kutu, var: secilen.length > 0 };
+}
+
+function liste(baslik, ogeler) {
+  if (!ogeler || !ogeler.length) return null;
+  return [el("h3", { textContent: baslik }), el("ul", {}, ogeler.map((o) => el("li", { textContent: o })))];
+}
+
+function goster(sonuc, metin) {
+  sonSonuc = sonuc;
+  const a = sonuc.aciklama;
+  const isaret = isaretle(metin, sonuc);
+
+  const kart = el("article", { class: "sonuc " + sonuc.karar },
+    el("div", { class: "bant" },
+      el("h2", { textContent: SIMGE[sonuc.karar] + " " + a.baslik }),
+      sonuc.tur_adi ? el("div", { class: "tur", textContent: sonuc.tur_adi + " dolandırıcılığı" }) : null,
+      el("div", { class: "olcek", role: "img", ariaLabel: "Risk düzeyi: " + sonuc.karar }, el("div"), el("div"), el("div")),
+      el("div", { class: "olcek-yazi" }, el("span", { textContent: "Güvenli" }), el("span", { textContent: "Şüpheli" }), el("span", { textContent: "Tehlikeli" }))
+    ),
+    el("div", { class: "govde" },
+      el("p", { textContent: a.ozet }),
+      el("h3", { textContent: "Mesajınız" }),
+      isaret.kutu,
+      isaret.var ? el("div", { class: "isaret-not", textContent: "Kırmızı: şüpheli link · Sarı: dolandırıcılık mesajlarında sık geçen ifade" }) : null,
+      liste("Neden?", a.sebepler),
+      liste("Ne yapmalısınız?", a.oneriler),
+      el("div", { class: "paylas" },
+        el("button", { class: "wp", type: "button", textContent: "WhatsApp ile yakınına gönder", onclick: paylas }),
+        el("button", { class: "yeni", type: "button", textContent: "Yeni mesaj kontrol et", onclick: yeniMesaj })
+      )
+    )
+  );
+  $("#sonuc").replaceChildren(kart);
+  kart.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* ---------- paylaşma ---------- */
+function paylasimMetni(s) {
+  const a = s.aciklama;
+  let t = `${SIMGE[s.karar]} ScamShield TR kontrol sonucu: ${a.baslik}.\n${a.ozet}`;
+  if (a.oneriler.length) t += "\n\n" + a.oneriler.slice(0, 2).map((o) => "• " + o).join("\n");
+  return t;
+}
+function paylas() {
+  if (!sonSonuc) return;
+  window.open("https://wa.me/?text=" + encodeURIComponent(paylasimMetni(sonSonuc)), "_blank", "noopener");
+}
+
+/* ---------- geçmiş (yalnızca bu tarayıcıda) ---------- */
+function gecmisOku() {
+  try { return JSON.parse(localStorage.getItem(GECMIS_ANAHTAR)) || []; } catch { return []; }
+}
+function gecmisYaz(kayitlar) {
+  try { localStorage.setItem(GECMIS_ANAHTAR, JSON.stringify(kayitlar)); } catch { /* gizli sekme vb. */ }
+}
+function gecmiseEkle(metin, karar) {
+  const kayitlar = gecmisOku().filter((k) => k.metin !== metin);
+  kayitlar.unshift({ metin, karar, zaman: Date.now() });
+  gecmisYaz(kayitlar.slice(0, 10));
+  gecmisCiz();
+}
+function gecmisCiz() {
+  const kayitlar = gecmisOku();
+  $("#gecmis").hidden = !kayitlar.length;
+  $("#gecmis summary").textContent = `Son kontroller (${kayitlar.length})`;
+  $("#gecmis-liste").replaceChildren(...kayitlar.map((k) => el("li", {},
+    el("button", { type: "button", onclick: () => { $("#metin").value = k.metin; sayacGuncelle(); kontrolEt(); } },
+      el("span", { class: "nokta", style: "background:" + RENK[k.karar] }),
+      el("span", { class: "metin", textContent: k.metin }),
+      el("time", { textContent: new Date(k.zaman).toLocaleString("tr-TR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) })
+    ))));
+}
+
+/* ---------- kontrol ---------- */
+async function kontrolEt() {
+  const metin = $("#metin").value.trim();
+  $("#hata").textContent = "";
+  if (!metin) { $("#hata").textContent = "Önce kontrol etmek istediğiniz mesajı yapıştırın."; $("#metin").focus(); return; }
+  const d = $("#kontrol");
+  d.disabled = true; d.textContent = "Kontrol ediliyor…";
+  try {
+    const y = await fetch("/api/analiz", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ metin }) });
+    if (!y.ok) throw new Error("sunucu " + y.status);
+    const sonuc = await y.json();
+    goster(sonuc, metin);
+    gecmiseEkle(metin, sonuc.karar);
+  } catch (e) {
+    $("#hata").textContent = "Kontrol yapılamadı, biraz sonra tekrar deneyin (" + e.message + ").";
+  } finally {
+    d.disabled = false; d.textContent = "Kontrol et";
+  }
+}
+
+function yeniMesaj() {
+  $("#metin").value = ""; sayacGuncelle(); $("#sonuc").replaceChildren(); $("#hata").textContent = "";
+  window.scrollTo({ top: 0, behavior: "smooth" }); $("#metin").focus();
+}
+function sayacGuncelle() {
+  const n = $("#metin").value.length;
+  $("#sayac").textContent = n ? `${n} / 2000` : "";
+}
+
+$("#yapistir").addEventListener("click", async () => {
+  try {
+    const t = await navigator.clipboard.readText();
+    if (!t.trim()) { $("#hata").textContent = "Panoda yazı yok. Önce mesajı kopyalayın."; return; }
+    $("#metin").value = t.slice(0, 2000); sayacGuncelle(); kontrolEt();
+  } catch {
+    $("#hata").textContent = "Tarayıcı panoya erişim izni vermedi. Kutuya uzun basıp \"Yapıştır\"ı seçin.";
+  }
+});
+$("#kontrol").addEventListener("click", kontrolEt);
+$("#metin").addEventListener("input", sayacGuncelle);
+$("#metin").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) kontrolEt(); });
+document.querySelectorAll("[data-ornek]").forEach((b) => b.addEventListener("click", () => {
+  $("#metin").value = b.dataset.ornek; sayacGuncelle(); b.closest("details").open = false; kontrolEt();
+}));
+$("#gecmis-sil").addEventListener("click", () => { gecmisYaz([]); gecmisCiz(); });
+gecmisCiz();
+</script>
+</body>
+</html>

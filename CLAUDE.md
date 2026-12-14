@@ -11,6 +11,8 @@ Takvim: 11. hafta BERTurk, link modeli, API · 12 açıklama, arayüz bağlantı
 - Kullanıcıyla Türkçe konuş. Commit mesajları kısa ve Türkçe; **Co-Authored-By / Claude imzası ekleme**.
 - **Kullanıcı onay vermeden push yapma.** Yeni bir adıma geçmeden önce sor.
 - `data/`, `modeller/`, `ciktilar/` repoya girmez (.gitignore). Veri lisanssız (TSC) ve kişisel bilgi içerebilir (KVKK).
+  İstisna: `data/ham/` (sentetik, internet, gercek) ekip için repoda (kullanıcı kararı, 14.12.2026). Depo herkese açık:
+  `data/ham/gercek/` dosyalarına eklenen mesajlar push'tan önce elle maskelenmiş olmalı; değilse kullanıcıyı uyar.
 - Push'tan önce notebook'larda **mesaj metni gösteren çıktıları temizle** (grafik ve tablolar kalabilir).
 - `data/ham/gercek/` dosyalarını okuma; kişisel veri içerebilir. Kullanıcı mesajları kendisi ekler, sen betiği çalıştırırsın.
 - Test verisine bakarak model/eşik/kural ayarlamaktan kaçın; yaparsan raporda belirtilmesi gerektiğini söyle.
@@ -30,8 +32,15 @@ Takvim: 11. hafta BERTurk, link modeli, API · 12 açıklama, arayüz bağlantı
 | `src/link/listeleri_indir.py` | `usom` (siberguvenlik.gov.tr/api, ~490 bin alan adı), `tranco` → `data/link/` |
 | `notebooks/05_link_modeli.ipynb` | XGBoost link modeli (kayıtlı alan adı özellikleri), zamana göre test |
 | `notebooks/04_berturk_modeli.ipynb` | BERTurk ince ayar (Colab T4), TF-IDF ile aynı testte karşılaştırma |
+| `src/model/metin_modeli.py` | 03 notebook'taki modelin betik hali: `egit` (data/egitim.csv -> modeller/dolandiricilik_lr.joblib), `olasilik(metin)` (önce `maskele`, sonra `temizle`), `isaret_eden_kelimeler` |
+| `src/api/analiz.py` | `analiz_et(metin)`: metin modeli + tür + link -> karar (tehlikeli/şüpheli/güvenli) + şablonla Türkçe açıklama. Tehlikeli: yüksek riskli link ya da olasılık ≥ 0,7; şüpheli: olasılık ≥ eşik ya da şüpheli link |
+| `src/api/main.py` | FastAPI: `POST /api/analiz`, `GET /api/saglik`, `/` web arayüzü |
+| `web/index.html` | Tek sayfalık web arayüzü (büyük yazı, yaşlı kullanıcılar için sade) |
+| `src/bot/telegram_bot.py` | Telegram botu (long polling, token `TELEGRAM_TOKEN` ortam değişkeninden), `analiz_et`'i doğrudan çağırır |
+| `tests/test_api.py` | `python -m pytest tests`; model yoksa modele bağlı testler atlanır |
 
 Komutlar (proje kökünden): `python src/veri/veri_seti.py ekle && python src/veri/veri_seti.py kontrol && python src/veri/veri_seti.py bol`
+Sonra: `python src/model/metin_modeli.py egit` · `uvicorn src.api.main:app --reload` · `python src/bot/telegram_bot.py`
 Sıfırdan kurmak için önce `data/mesajlar.csv` silinir (`ekle` mevcut dosyaya ekler).
 
 ## Veri seti
@@ -72,6 +81,7 @@ Sıfırdan kurmak için önce `data/mesajlar.csv` silinir (`ekle` mevcut dosyaya
 ## Açık işler
 
 1. Tür kuralları: resmi_kurum için "dosyanız", "evrak", "birimimize" gibi kelimeler.
-2. FastAPI: metin modeli + link analizi + açıklama tek uç noktada.
-3. Banka ve yatırım/iş türleri için gerçek mesaj toplanması; gelince test tekrar ölçülmeli.
-4. main'e Pull Request.
+2. ~~FastAPI~~ yapıldı (Ece, `ece` branch): API, açıklama, web arayüzü, Telegram botu, Dockerfile. Gerçek veriyle `egit` çalıştırılıp test edilmeli.
+3. Yayına alma (Render/Railway vb.), kullanıcı testleri, final raporu.
+4. Banka ve yatırım/iş türleri için gerçek mesaj toplanması; gelince test tekrar ölçülmeli.
+5. main'e Pull Request.
