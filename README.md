@@ -60,6 +60,60 @@ Ara rapor için kalanlar:
 5. **Dosya seç** butonu çıkınca CSV dosyasını seç. Çalışma 2-5 dakika sürer.
 6. En sonda `baseline_sonuclari.zip` iner. İçinde rapordaki grafikler ve tablolar var.
 
+## Sistemi Çalıştırma (API, web arayüzü, Telegram botu)
+
+Proje kökünden:
+
+```bash
+pip install -r requirements.txt
+
+# 1) Veri setini oluştur (veri dosyaları repoda yok, bkz. docs/veri_rehberi.md)
+python src/veri/veri_seti.py ekle
+python src/veri/veri_seti.py bol
+
+# 2) Metin modelini eğit -> modeller/dolandiricilik_lr.joblib
+python src/model/metin_modeli.py egit
+
+# 3) API + web arayüzü -> http://127.0.0.1:8000  (API belgesi: /docs)
+uvicorn src.api.main:app --reload
+
+# 4) Telegram botu (token'ı @BotFather'dan al, koda yazma)
+#    PowerShell: $env:TELEGRAM_TOKEN="..."
+python src/bot/telegram_bot.py
+
+# Testler
+python -m pytest tests
+```
+
+Model dosyası yoksa sistem yine çalışır ama yalnızca linkleri kontrol eder ve bunu kullanıcıya söyler.
+Link modeli (`modeller/link_xgb.joblib`) `notebooks/05_link_modeli.ipynb` ile, USOM listesi `python src/link/listeleri_indir.py usom` ile oluşturulur.
+
+Örnek istek:
+
+```bash
+curl -X POST http://127.0.0.1:8000/api/analiz -H "Content-Type: application/json" \
+     -d '{"metin": "Kargonuz teslim edilemedi. Adresinizi güncelleyin: ptt-teslimat-adres.xyz"}'
+```
+
+Cevapta `karar` (`tehlikeli` / `şüpheli` / `güvenli`), `tur`, `linkler` ve `aciklama` (`baslik`, `ozet`, `sebepler`, `oneriler`) bulunur.
+Mesajlar hiçbir yerde saklanmaz ve loglanmaz.
+
+## Yayına Alma (Render)
+
+Site, API ve Telegram botu tek bir ücretsiz Render web servisinde çalışır (`render.yaml`).
+
+1. https://render.com adresinde GitHub hesabıyla giriş yap.
+2. **New + → Blueprint** → `scamshield-tr` reposunu seç → **Apply**. (Render `main` branch'ini kullanır.)
+3. Sorduğunda `TELEGRAM_TOKEN` değerine @BotFather'ın verdiği token'ı gir (repoya yazılmaz).
+4. Kurulum bitince site `https://scamshield-tr.onrender.com` gibi bir adreste açılır; bot da kendiliğinden bağlanır (webhook).
+
+Notlar:
+- Ücretsiz servis 15 dakika istek almazsa uyur; ilk istek ~1 dakika sürebilir. Bot mesajı da sunucuyu uyandırır.
+- Eğitilmiş metin modeli (`modeller/dolandiricilik_lr.joblib`) sunucuya gitsin diye repoda. Modeli yeniden eğitirsen
+  dosyayı da commit'le; scikit-learn sürümünü değiştirirsen `requirements.txt`'teki sabit sürümleri de güncelle.
+- Bilgisayarında `bot_baslat.bat` çalıştırırsan sunucudaki bot geçici olarak kapanır; Render'da servisi yeniden
+  başlatınca geri açılır.
+
 ## Projedeki İşler
 
 Takım lideri: Samet Yerseven. Görev dağılımı ekip içinde belirlenecek.
