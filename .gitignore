@@ -1,6 +1,7 @@
-# Veri dosyaları repoya yüklenmez (lisans + KVKK)
+# Veri dosyaları repoya yüklenmez (lisans + KVKK); ham mesaj dosyaları hariç
 data/*
 !data/README.md
+!data/ham/
 
 # Notebook çıktıları
 ciktilar/
@@ -10,3 +11,6 @@ ciktilar/
 __pycache__/
 .ipynb_checkpoints/
 .venv/
+
+# Eğitilmiş modeller
+modeller/
