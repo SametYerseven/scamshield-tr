@@ -1,0 +1,16 @@
+# Render yapılandırması (Blueprint). Render panelinde: New + -> Blueprint -> bu repoyu seç.
+# Web sitesi, API ve Telegram botu (webhook) tek bir ücretsiz web servisinde çalışır.
+services:
+  - type: web
+    name: scamshield-tr
+    runtime: python
+    plan: free
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn src.api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/saglik
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.0"
+      - key: TELEGRAM_TOKEN   # Render panelinde elle girilir; repoya yazılmaz
+        sync: false

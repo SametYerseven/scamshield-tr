@@ -98,6 +98,22 @@ curl -X POST http://127.0.0.1:8000/api/analiz -H "Content-Type: application/json
 Cevapta `karar` (`tehlikeli` / `şüpheli` / `güvenli`), `tur`, `linkler` ve `aciklama` (`baslik`, `ozet`, `sebepler`, `oneriler`) bulunur.
 Mesajlar hiçbir yerde saklanmaz ve loglanmaz.
 
+## Yayına Alma (Render)
+
+Site, API ve Telegram botu tek bir ücretsiz Render web servisinde çalışır (`render.yaml`).
+
+1. https://render.com adresinde GitHub hesabıyla giriş yap.
+2. **New + → Blueprint** → `scamshield-tr` reposunu seç → **Apply**. (Render `main` branch'ini kullanır.)
+3. Sorduğunda `TELEGRAM_TOKEN` değerine @BotFather'ın verdiği token'ı gir (repoya yazılmaz).
+4. Kurulum bitince site `https://scamshield-tr.onrender.com` gibi bir adreste açılır; bot da kendiliğinden bağlanır (webhook).
+
+Notlar:
+- Ücretsiz servis 15 dakika istek almazsa uyur; ilk istek ~1 dakika sürebilir. Bot mesajı da sunucuyu uyandırır.
+- Eğitilmiş metin modeli (`modeller/dolandiricilik_lr.joblib`) sunucuya gitsin diye repoda. Modeli yeniden eğitirsen
+  dosyayı da commit'le; scikit-learn sürümünü değiştirirsen `requirements.txt`'teki sabit sürümleri de güncelle.
+- Bilgisayarında `bot_baslat.bat` çalıştırırsan sunucudaki bot geçici olarak kapanır; Render'da servisi yeniden
+  başlatınca geri açılır.
+
 ## Projedeki İşler
 
 Takım lideri: Samet Yerseven. Görev dağılımı ekip içinde belirlenecek.

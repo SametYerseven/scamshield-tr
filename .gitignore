@@ -17,3 +17,8 @@ modeller/
 
 # Telegram bot token (yerel, repoya girmez)
 .telegram_token
+
+# Eğitilmiş metin modeli sunucuya (Render) gitsin diye repoda (ekip kararı, 14.12.2026)
+!modeller/
+modeller/*
+!modeller/dolandiricilik_lr.joblib

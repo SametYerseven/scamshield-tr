@@ -76,6 +76,12 @@ class Bot:
             raise
         except requests.RequestException as e:
             sys.exit(f"Telegram'a bağlanılamadı ({type(e).__name__}). İnternet bağlantınızı kontrol edin.")
+        # Sunucudaki webhook açıksa getUpdates çalışmaz; yerel deneme için kapatılır.
+        # (Sunucu bir sonraki yeniden başlatmada webhook'u kendisi geri kurar.)
+        if self.cagir("getWebhookInfo").get("url"):
+            print("Uyarı: Bot sunucuda (webhook) çalışıyordu; yerel deneme için webhook kapatıldı.")
+            print("        Sunucudaki botu geri açmak için Render'da servisi yeniden başlatın (Manual Deploy / Restart).")
+            self.cagir("deleteWebhook")
         print(f"Bot çalışıyor: @{ben['username']}  (durdurmak için Ctrl+C)")
         print(f"Telegram'da https://t.me/{ben['username']} adresini açıp /start yazın.")
         sira, sayac = None, 0

@@ -13,6 +13,7 @@ Takvim: 11. hafta BERTurk, link modeli, API · 12 açıklama, arayüz bağlantı
 - `data/`, `modeller/`, `ciktilar/` repoya girmez (.gitignore). Veri lisanssız (TSC) ve kişisel bilgi içerebilir (KVKK).
   İstisna: `data/ham/` (sentetik, internet, gercek) ekip için repoda (kullanıcı kararı, 14.12.2026). Depo herkese açık:
   `data/ham/gercek/` dosyalarına eklenen mesajlar push'tan önce elle maskelenmiş olmalı; değilse kullanıcıyı uyar.
+  İstisna: `modeller/dolandiricilik_lr.joblib` Render'a gitsin diye repoda (kullanıcı kararı, 14.12.2026). Yeniden eğitilirse commit'lenmeli; `requirements.txt`'teki scikit-learn/numpy/scipy/joblib sürümleri modeli kaydeden sürümlerle aynı tutulmalı.
 - Push'tan önce notebook'larda **mesaj metni gösteren çıktıları temizle** (grafik ve tablolar kalabilir).
 - `data/ham/gercek/` dosyalarını okuma; kişisel veri içerebilir. Kullanıcı mesajları kendisi ekler, sen betiği çalıştırırsın.
 - Test verisine bakarak model/eşik/kural ayarlamaktan kaçın; yaparsan raporda belirtilmesi gerektiğini söyle.
@@ -82,6 +83,6 @@ Sıfırdan kurmak için önce `data/mesajlar.csv` silinir (`ekle` mevcut dosyaya
 
 1. Tür kuralları: resmi_kurum için "dosyanız", "evrak", "birimimize" gibi kelimeler.
 2. ~~FastAPI~~ yapıldı (Ece, `ece` branch): API, açıklama, web arayüzü, Telegram botu, Dockerfile. Gerçek veriyle `egit` çalıştırılıp test edilmeli.
-3. Yayına alma (Render/Railway vb.), kullanıcı testleri, final raporu.
+3. Yayına alma: `render.yaml` hazır (site + API + bot webhook, tek ücretsiz servis). Sonra kullanıcı testleri, final raporu.
 4. Banka ve yatırım/iş türleri için gerçek mesaj toplanması; gelince test tekrar ölçülmeli.
 5. main'e Pull Request.
