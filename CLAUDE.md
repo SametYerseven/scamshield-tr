@@ -11,6 +11,8 @@ Takvim: 11. hafta BERTurk, link modeli, API · 12 açıklama, arayüz bağlantı
 - Kullanıcıyla Türkçe konuş. Commit mesajları kısa ve Türkçe; **Co-Authored-By / Claude imzası ekleme**.
 - **Kullanıcı onay vermeden push yapma.** Yeni bir adıma geçmeden önce sor.
 - `data/`, `modeller/`, `ciktilar/` repoya girmez (.gitignore). Veri lisanssız (TSC) ve kişisel bilgi içerebilir (KVKK).
+  İstisna: `data/ham/` (sentetik, internet, gercek) ekip için repoda (kullanıcı kararı, 14.12.2026). Depo herkese açık:
+  `data/ham/gercek/` dosyalarına eklenen mesajlar push'tan önce elle maskelenmiş olmalı; değilse kullanıcıyı uyar.
 - Push'tan önce notebook'larda **mesaj metni gösteren çıktıları temizle** (grafik ve tablolar kalabilir).
 - `data/ham/gercek/` dosyalarını okuma; kişisel veri içerebilir. Kullanıcı mesajları kendisi ekler, sen betiği çalıştırırsın.
 - Test verisine bakarak model/eşik/kural ayarlamaktan kaçın; yaparsan raporda belirtilmesi gerektiğini söyle.

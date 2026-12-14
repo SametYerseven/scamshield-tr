@@ -1,0 +1,209 @@
+Kargonuz dağıtıma çıkmıştır. Bugün 09.00-18.00 arası teslim edilecektir.
+---
+Gönderiniz adresinizde bulunamadığınız için şubeye bırakıldı. 3 gün içinde kimliğinizle teslim alabilirsiniz.
+---
+Siparisiniz kargoya verildi. Takip no: NUMARAX
+---
+Kargonuz kapıda, kurye aşağıda bekliyor iner misin?
+---
+KARTX ile biten kartınızdan 245,90 TL harcama yapılmıştır.
+---
+Tek kullanımlık şifreniz KODX. Kimseyle paylaşmayınız.
+---
+Hesabınıza 12.000 TL maaş ödemesi yapılmıştır.
+---
+Kredi karti ekstreniz kesildi. Son odeme tarihi 25.12, donem borcu 3.480 TL
+---
+Randevunuz yarın saat 10.30'da Dahiliye polikliniğindedir. Gelemeyecekseniz iptal ediniz.
+---
+MTV ikinci taksit son ödeme tarihi 31 Temmuz'dur. Ödemelerinizi bankalardan yapabilirsiniz.
+---
+Elektrik faturanız 412 TL, son ödeme 18 Aralık. Otomatik ödeme talimatınız vardır.
+---
+HGS bakiyeniz 35 TL'dir, yükleme yapmanız önerilir.
+---
+Anne ben vardım, telefonun şarjı bitiyor sonra ararım
+---
+Abi borcumu IBAN'a attım, kontrol eder misin
+---
+Hocam ödev son teslim ne zamandı, sistemde göremedim
+---
+İcra dersinin notları sende var mı, final yarın
+---
+Bankadayım sıra çok, bir saate çıkarım
+---
+Maç biletini çekilişten kazandım inanamıyorum
+---
+Yurtiçi Kargo: NUMARAX numaralı gönderiniz dağıtıma çıkmıştır. Gönderinizi yurticikargo.com üzerinden takip edebilirsiniz.
+---
+PTT: Gonderiniz teslim edilmistir. Bizi tercih ettiginiz icin tesekkur ederiz.
+---
+Aras Kargo: Gönderiniz şubemize ulaştı. Yarın adresinize teslim edilecektir.
+---
+MNG Kargo: Kargonuz teslim alındı. Teslim alan: ISIMX
+---
+Trendyol: Siparişiniz hazırlanıyor. Kargoya verildiğinde size bilgi vereceğiz.
+---
+Hepsiburada: Siparişiniz teslim edildi. Ürünü değerlendirmek için uygulamamızı ziyaret edebilirsiniz.
+---
+Kargonuz teslim noktasına bırakıldı. Teslim kodunuz KODX, 3 gün içinde teslim alabilirsiniz.
+---
+Ziraat Bankası: KARTX ile biten kartınızdan 1.249,90 TL tutarında harcama yapılmıştır.
+---
+Garanti BBVA: Hesabiniza 3.500 TL tutarinda FAST ile para girisi olmustur.
+---
+İş Bankası: İşCep'e yeni cihazdan giriş için doğrulama kodunuz KODX. Bu kodu kimseyle paylaşmayın, bankamız sizden şifre istemez.
+---
+Akbank: Kredi kartı ekstreniz hazır. Dönem borcu 4.215,30 TL, son ödeme tarihi 15 Ocak.
+---
+Yapı Kredi: Otomatik ödeme talimatınız ile 389 TL elektrik faturanız ödenmiştir.
+---
+VakıfBank: Hesabınızdan 2.000 TL tutarında EFT işlemi gerçekleştirilmiştir.
+---
+Enpara: Kartınız ile yapılan 85 TL'lik işlem başarısız olmuştur. Limitinizi kontrol ediniz.
+---
+e-Devlet: Şifreniz başarıyla değiştirilmiştir. Bu işlemi siz yapmadıysanız 160'ı arayınız.
+---
+e-Devlet Kapısı doğrulama kodunuz: KODX
+---
+MHRS: Randevunuz 14.01 saat 09:40 Kardiyoloji polikliniğinde oluşturulmuştur.
+---
+SGK: Aylık bağlama işleminiz tamamlanmıştır. Detaylar için turkiye.gov.tr adresini ziyaret ediniz.
+---
+HGS: Bakiyeniz 50 TL'nin altına düşmüştür. Bakiye yüklemek için bankanız ya da PTT şubelerini kullanabilirsiniz.
+---
+Turkcell: Fatura tutarınız 289 TL, son ödeme tarihi 22 Aralık.
+---
+Vodafone: Kalan internetiniz 1 GB. Ek paket almak için Vodafone Yanımda uygulamasını kullanabilirsiniz.
+---
+Türk Telekom: Arıza kaydınız oluşturulmuştur. Teknisyenimiz yarın 10.00-14.00 arası adresinizde olacaktır.
+---
+İGDAŞ: Doğalgaz faturanız 1.134 TL, son ödeme tarihi 20 Ocak.
+---
+Eczane nöbet listesi: Bugün mahallenizde nöbetçi eczane Merkez Eczanesidir.
+---
+Okulumuz yarın kar tatili nedeniyle kapalıdır. Velilerimize duyurulur.
+---
+Sayın velimiz, öğrencimiz bugün okula gelmemiştir. Bilginize sunarız.
+---
+Abi akşam maça geliyor musun, biletleri aldım
+---
+Kanka 5 dk geç kalıcam trafik var
+---
+Annecim eve gelirken ekmek alır mısın
+---
+Toplantı yarın 10'a alındı, sunumu getirmeyi unutma
+---
+Kargom geldi mi bakar mısın kapıya bırakacaklarmış
+---
+Hocam ödevi sisteme yükledim, kontrol edebilir misiniz?
+---
+Bugün bankaya gidemedim, yarın havaleyi yaparım
+---
+Kira bu ay 2 gün gecikecek ev sahibine haber verdim
+---
+Abla icra dairesine gittin mi, dosya ne durumda
+---
+Babacım hesabına 500 TL attım, ilacını alırsın
+---
+IBAN'ını atar mısın, yemek parasını göndereyim
+---
+Kredi kartı ekstresi geldi bu ay çok harcamışız
+---
+Linki attım grup sohbetine, oradan bakarsın
+---
+Çekilişte bana çay seti çıktı, anneme hediye ederim
+---
+Hediyeni aldım sürpriz olacak, merak etme
+---
+Kazandık! Maçı 3-1 aldık, akşam kutlamaya çıkıyoruz
+---
+Ödülü bizim ekip aldı hocam, sertifikalar yarın verilecek
+---
+Yatırım yapmak için bankanın uygulamasından fon aldım, sen de bakabilirsin
+---
+Yeni işe başladım, ilk maaş ayın 15'inde yatacakmış
+---
+Telefonum bozuldu, yeni numaramı kaydet. Akşam ararım
+---
+Kodu yanlışlıkla sana mı gönderdim? Boşver, yeniden istedim
+---
+e-Devlet'ten transkript belgesini indirdim, maile attım
+---
+Vergi beyannamesini muhasebeci verdi, makbuzu yarın getiriyor
+---
+Trafik cezası gelmiş, e-Devlet'ten baktım yüzde 25 indirimli ödedim
+---
+HGS'ye para yükledim, köprüden geçerken sorun olmaz
+---
+Kargo şirketini aradım, paket yarın geliyormuş
+---
+Bankadan aradılar, kartın yenilenmiş şubeden alacakmışım
+---
+Doğum günün kutlu olsun canım, nice mutlu yıllara
+---
+Bayramınız mübarek olsun, ailece ellerinizden öperiz
+---
+Geçmiş olsun, ameliyat nasıl geçti? Ziyarete gelelim mi?
+---
+Market alışverişi listesini attım, süt ve yumurta unutma
+---
+Doktor randevusu yarın 11'de, seni ben bırakırım
+---
+Akşam yemekte ne var? Ben 7 gibi evde olurum
+---
+Sınav sonuçları açıklanmış, 85 almışım
+---
+Pazartesi izin aldım, hafta sonu köye gidiyoruz
+---
+Apartman toplantısı cuma 20.00'de, aidat konuşulacak
+---
+Netflix şifresini değiştirdim, yenisini mesajla atıyorum
+---
+Abim nişanlanıyor, davetiyeleri hafta sonu dağıtacağız
+---
+Arabayı servise bıraktım, akşam 6'da hazır olurmuş
+---
+Su kesintisi var, yarın sabaha kadar sürecekmiş
+---
+Turkcell: Paketiniz yenilenmiştir. Bu ay 20 GB internet ve 1000 dakika kullanabilirsiniz.
+---
+Garanti BBVA: Kartınız yeni adresinize kargoya verilmiştir. Kartınız aktivasyon için şube veya mobil uygulama üzerinden aktifleştirilebilir.
+---
+Akbank: Bankamız sizden SMS veya telefonla şifre, kart bilgisi istemez. Dolandırıcılara karşı dikkatli olunuz.
+---
+PTT: Adınıza gelen iadeli taahhütlü mektup şubemizde bekletilmektedir. Kimliğinizle 7 gün içinde teslim alabilirsiniz.
+---
+Trendyol: İade talebiniz onaylandı. 349 TL iadeniz 3-7 iş günü içinde kartınıza yansıyacaktır.
+---
+Getir: Siparişin yola çıktı! Kuryen 15 dakika içinde kapında.
+---
+Yemeksepeti: Siparişiniz restoran tarafından onaylandı, tahmini teslim süresi 35 dakika.
+---
+THY: PNR kodunuz NUMARAX. Uçuşunuz 18 Ocak 07:30 İstanbul-Antalya. Online check-in açılmıştır.
+---
+Pegasus: Uçuşunuz 40 dakika rötarlıdır. Yeni kalkış saati 21:10.
+---
+Hastane: Tahlil sonuçlarınız çıkmıştır. e-Nabız uygulamasından görüntüleyebilirsiniz.
+---
+Belediye: Yarın 09.00-17.00 saatleri arasında mahallenizde planlı elektrik kesintisi yapılacaktır.
+---
+Noter: İşleminiz tamamlanmıştır, evraklarınızı teslim alabilirsiniz.
+---
+Abone numaranıza ait su faturası 214 TL olarak tahakkuk etmiştir. Son ödeme tarihi 25.01.
+---
+Aile hekimi: Grip aşınız için randevunuz 12 Aralık saat 14:00'tedir.
+---
+Kurs kaydınız alınmıştır. Dersler 3 Şubat Pazartesi başlayacaktır.
+---
+İcra dairesinden aldığım evrakı avukata teslim ettim, dava süreci devam ediyor
+---
+Kardeşim üniversiteyi kazandı, kayıt için yarın İstanbul'a gidiyoruz
+---
+Bu akşam saat 8'de toplanıyoruz, herkes bir şey getirsin
+---
+Sitenin aidatı bu ay 750 TL olmuş, yöneticinin IBAN'ı grupta var
+---
+Kurban hissesi için 3 kişi toplandık, sen de katılır mısın
+---
+Kart şifremi unuttum, şubeye gidip yeniledim
