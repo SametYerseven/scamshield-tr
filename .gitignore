@@ -1,6 +1,7 @@
-# Veri dosyaları repoya yüklenmez (lisans + KVKK)
+# Veri dosyaları repoya yüklenmez (lisans + KVKK); ham mesaj dosyaları hariç
 data/*
 !data/README.md
+!data/ham/
 
 # Notebook çıktıları
 ciktilar/
